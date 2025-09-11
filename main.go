@@ -4,10 +4,10 @@ import (
 	"fmt"
 )
 
-type CarInterface interface {
-	SetEngine(engine string) CarInterface
-	SetColor(color string) CarInterface
-	BuildCar() Car
+type Builder interface {
+	SetEngine(engine string) Builder
+	SetColor(color string) Builder
+	BuildCar() *Car
 }
 
 type Car struct {
@@ -15,39 +15,39 @@ type Car struct {
 	Color string
 }
 
-type CrossoverCar struct {
+type CrossoverBuilder struct {
 	car Car
 }
 
-func (cc CrossoverCar) BuildCar() Car {
-	return cc.car
+func (cc CrossoverBuilder) BuildCar() *Car {
+	return &cc.car
 }
 
-func (cc *CrossoverCar) SetEngine(engine string) CarInterface {
+func (cc *CrossoverBuilder) SetEngine(engine string) Builder {
 	cc.car.Engine = engine
 	return cc
 }
 
-func (cc *CrossoverCar) SetColor(color string) CarInterface {
+func (cc *CrossoverBuilder) SetColor(color string) Builder {
 	cc.car.Color = color
 	return cc
 }
 
-type CarDirector struct {}
+type Director struct {}
 
-func (d CarDirector) Construct(builder CarInterface) Car {
+func (d Director) Construct(builder Builder) *Car {
 	builder.SetEngine("V6")
 	builder.SetColor("Red")
 	return builder.BuildCar()
 }
 
-func (c Car) String() string {
+func (c *Car) String() string {
     return fmt.Sprintf("Engine: %s, Color: %s", c.Engine, c.Color)
 }
 
 func main() {
-	director := CarDirector{}
-	builder := &CrossoverCar{}
+	director := Director{}
+	builder := &CrossoverBuilder{}
 
 	car := director.Construct(builder)
 	fmt.Println(car)
